@@ -1,0 +1,8 @@
+{
+  "appId": "com.prithviraj.jarvis",
+  "appName": "Jarvis",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

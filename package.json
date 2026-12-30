@@ -1,0 +1,16 @@
+{
+  "name": "jarvis-whatsapp-assistant",
+  "version": "1.0.0",
+  "description": "Jarvis Smart WhatsApp Triage & Voice Assistant",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
