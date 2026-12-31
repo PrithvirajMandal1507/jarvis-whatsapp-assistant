@@ -33,7 +33,12 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-
+- name: Inject Jarvis Native Android Bridge & Permissions
+        run: |
+          cp android-native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          mkdir -p android/app/src/main/java/com/prithviraj/jarvis
+          cp android-native/MainActivity.java android/app/src/main/java/com/prithviraj/jarvis/MainActivity.java
+          cp android-native/WhatsAppListenerService.java android/app/src/main/java/com/prithviraj/jarvis/WhatsAppListenerService.java
       - name: Build Debug APK
         run: |
           cd android
