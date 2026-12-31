@@ -1,22 +1,43 @@
-workflows:
-  jarvis-android-apk:
-    name: Jarvis WhatsApp AI Agent (APK)
-    instance_type: mac_mini_m2
-    max_build_duration: 30
-    environment:
-      node: 20
-      java: 17
-    scripts:
+name: Build Jarvis Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
       - name: Install dependencies
-        script: |
-          npm install
-      - name: Sync Capacitor Android project
-        script: |
-          npx cap sync android
+        run: npm install
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
       - name: Build Debug APK
-        script: |
+        run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-    artifacts:
-      - android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
